@@ -1,0 +1,61 @@
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a routerLink="/" class="admin-brand"><span class="brand-mark">LF</span><span>LUXE FRAME<small>ADMIN STUDIO</small></span></a>
+    <p class="side-label">WORKSPACE</p>
+    <button [class.active]="tab==='overview'" (click)="setTab('overview')"><i class="bi bi-grid"></i> Overview</button>
+    <button [class.active]="tab==='services'" (click)="setTab('services')"><i class="bi bi-camera"></i> Services</button>
+    <button [class.active]="tab==='gallery'" (click)="setTab('gallery')"><i class="bi bi-images"></i> Gallery</button>
+    <button [class.active]="tab==='messages'" (click)="setTab('messages')"><i class="bi bi-envelope"></i> Enquiries <span class="count">{{ unreadCount }}</span></button>
+    <div class="sidebar-bottom"><a routerLink="/"><i class="bi bi-box-arrow-up-right"></i> View website</a><button (click)="logout()"><i class="bi bi-box-arrow-left"></i> Sign out</button></div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-topbar"><div><span class="eyebrow">LUXE FRAME STUDIO</span><h1>{{ tab === 'overview' ? 'Dashboard' : (tab | titlecase) }}</h1></div><div class="admin-user"><span class="avatar">A</span><div><strong>Administrator</strong><small>Studio manager</small></div></div></header>
+    <div class="alert alert-info py-2" *ngIf="notice">{{ notice }}</div>
+
+    <section *ngIf="tab==='overview'">
+      <p class="welcome">Here is what's happening with your studio today.</p>
+      <div class="row g-3 stats-row">
+        <div class="col-sm-6 col-xl-4"><div class="stat-card"><span>ACTIVE SERVICES</span><strong>{{ services.length }}</strong><i class="bi bi-camera"></i></div></div>
+        <div class="col-sm-6 col-xl-4"><div class="stat-card"><span>PORTFOLIO PHOTOS</span><strong>{{ gallery.length }}</strong><i class="bi bi-images"></i></div></div>
+        <div class="col-sm-6 col-xl-4"><div class="stat-card"><span>NEW ENQUIRIES</span><strong>{{ messages.length }}</strong><i class="bi bi-chat-square-text"></i></div></div>
+      </div>
+      <div class="panel mt-4"><div class="panel-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h2>Latest enquiries</h2></div><button class="btn btn-outline-dark btn-sm rounded-pill" (click)="setTab('messages')">View all</button></div>
+        <div *ngIf="messages.length===0" class="empty-state"><i class="bi bi-inbox"></i><p>No enquiries yet. New contact form submissions will appear here.</p></div>
+        <div class="table-responsive" *ngIf="messages.length"><table class="table align-middle"><thead><tr><th>Name</th><th>Service</th><th>Email</th><th>Date received</th></tr></thead><tbody><tr *ngFor="let msg of messages.slice(0,5)"><td>{{ msg.name }}</td><td>{{ msg.service }}</td><td>{{ msg.email }}</td><td>{{ msg.createdAt | date:'mediumDate' }}</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section *ngIf="tab==='services'">
+      <div class="panel"><div class="panel-heading"><div><span class="eyebrow">OFFERINGS</span><h2>Manage services</h2></div></div>
+        <form class="row g-3 add-form" (ngSubmit)="addService()">
+          <div class="col-md-6"><label>Service name</label><input class="form-control" name="serviceTitle" [(ngModel)]="newService.title" required placeholder="e.g. Product Photography"></div>
+          <div class="col-md-6"><label>Starting price</label><input class="form-control" name="servicePrice" [(ngModel)]="newService.price" placeholder="e.g. From ₹8,000"></div>
+          <div class="col-12"><label>Description</label><input class="form-control" name="serviceDescription" [(ngModel)]="newService.description" placeholder="Short service description"></div>
+          <div class="col-md-6"><label>Bootstrap icon class</label><input class="form-control" name="serviceIcon" [(ngModel)]="newService.icon" placeholder="bi-camera"></div>
+          <div class="col-md-6 d-flex align-items-end"><button class="btn btn-dark rounded-pill px-4" type="submit">Add service +</button></div>
+        </form>
+        <div class="manage-list"><div class="manage-row" *ngFor="let service of services"><div class="mini-icon"><i class="bi" [ngClass]="service.icon"></i></div><div class="flex-grow-1"><strong>{{ service.title }}</strong><p>{{ service.description }}</p><small>{{ service.price }}</small></div><button class="icon-btn danger" (click)="removeService(service.id)" aria-label="Delete service"><i class="bi bi-trash"></i></button></div></div>
+      </div>
+    </section>
+
+    <section *ngIf="tab==='gallery'">
+      <div class="panel"><div class="panel-heading"><div><span class="eyebrow">PORTFOLIO</span><h2>Manage gallery</h2></div></div>
+        <form class="row g-3 add-form" (ngSubmit)="addPhoto()">
+          <div class="col-md-6"><label>Photo title</label><input class="form-control" name="photoTitle" [(ngModel)]="newPhoto.title" required placeholder="Photo title"></div>
+          <div class="col-md-6"><label>Category</label><select class="form-select" name="photoCategory" [(ngModel)]="newPhoto.category"><option>Wedding</option><option>Pre-Wedding</option><option>Portrait</option><option>Events</option></select></div>
+          <div class="col-12"><label>Image URL</label><input class="form-control" name="photoImage" [(ngModel)]="newPhoto.image" required placeholder="https://example.com/photo.jpg"></div>
+          <div class="col-12"><button class="btn btn-dark rounded-pill px-4" type="submit">Add to gallery +</button></div>
+        </form>
+        <div class="row g-3 mt-2"><div class="col-sm-6 col-lg-4" *ngFor="let photo of gallery"><div class="photo-manage"><img [src]="photo.image" [alt]="photo.title"><div><strong>{{ photo.title }}</strong><small>{{ photo.category }}</small></div><button class="icon-btn danger" (click)="removePhoto(photo.id)" aria-label="Delete photo"><i class="bi bi-trash"></i></button></div></div></div>
+      </div>
+    </section>
+
+    <section *ngIf="tab==='messages'">
+      <div class="panel"><div class="panel-heading"><div><span class="eyebrow">CLIENT COMMUNICATION</span><h2>Contact enquiries</h2></div><span class="message-total">{{ messages.length }} total</span></div>
+        <div *ngIf="messages.length===0" class="empty-state"><i class="bi bi-envelope-open"></i><p>No enquiries received yet.</p></div>
+        <div class="message-card" *ngFor="let msg of messages"><div class="message-head"><div><strong>{{ msg.name }}</strong><small>{{ msg.createdAt | date:'medium' }}</small></div><button class="icon-btn danger" (click)="deleteMessage(msg.id)" aria-label="Delete enquiry"><i class="bi bi-trash"></i></button></div><div class="message-meta"><span><i class="bi bi-envelope"></i> {{ msg.email }}</span><span><i class="bi bi-telephone"></i> {{ msg.phone || 'Not provided' }}</span><span><i class="bi bi-camera"></i> {{ msg.service }}</span><span><i class="bi bi-calendar"></i> {{ msg.date || 'Date not set' }}</span></div><p>{{ msg.message || 'No additional message.' }}</p><a class="reply-link" [href]="'mailto:'+msg.email">Reply by email <i class="bi bi-arrow-up-right"></i></a></div>
+      </div>
+    </section>
+    <footer class="admin-footer">Luxe Frame Studio · Admin workspace <span>Data stored in this browser</span></footer>
+  </main>
+</div>

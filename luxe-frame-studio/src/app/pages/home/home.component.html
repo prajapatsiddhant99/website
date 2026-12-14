@@ -1,0 +1,114 @@
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg container py-3">
+    <a class="brand" href="#home"><span class="brand-mark">LF</span><span>LUXE FRAME<small>STUDIO</small></span></a>
+    <button class="navbar-toggler border-0" type="button" aria-label="Toggle navigation" (click)="mobileMenuOpen = !mobileMenuOpen">
+      <i class="bi bi-list fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" [class.show]="mobileMenuOpen">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4">
+        <li class="nav-item"><a class="nav-link" href="#home" (click)="mobileMenuOpen=false">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services" (click)="mobileMenuOpen=false">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about" (click)="mobileMenuOpen=false">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery" (click)="mobileMenuOpen=false">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact" (click)="mobileMenuOpen=false">Contact</a></li>
+        <li class="nav-item"><a class="btn btn-dark rounded-pill px-4" href="#contact">Book a Session <i class="bi bi-arrow-up-right ms-1"></i></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero-section">
+    <div class="container hero-content">
+      <p class="eyebrow"><span></span> INDore · AVAILABLE WORLDWIDE</p>
+      <h1>Moments fade.<br><em>Memories stay.</em></h1>
+      <p class="hero-copy">We turn the beautiful, fleeting moments of your life into photographs you will treasure forever.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="#gallery" class="btn btn-dark rounded-pill px-4 py-3">Explore our work <i class="bi bi-arrow-up-right ms-2"></i></a>
+        <a href="#about" class="btn btn-outline-dark rounded-pill px-4 py-3">Our story</a>
+      </div>
+      <div class="hero-note"><span>01 / 04</span><span class="note-line"></span><span>THE ART OF REMEMBERING</span></div>
+    </div>
+    <div class="hero-image" role="img" aria-label="Romantic wedding photography"></div>
+    <div class="hero-stamp"><span>EST.</span><strong>2020</strong><span>MADE WITH LOVE</span></div>
+  </section>
+
+  <section class="intro-section section-pad">
+    <div class="container text-center">
+      <p class="eyebrow justify-content-center">MORE THAN JUST PHOTOGRAPHS</p>
+      <h2 class="section-heading">We capture feelings,<br><em>not just frames.</em></h2>
+      <p class="intro-text mx-auto">From the big celebrations to the little in-between moments, our approach is simple: be present, see the beauty, and tell your story honestly.</p>
+    </div>
+  </section>
+
+  <section id="services" class="services-section section-pad">
+    <div class="container">
+      <div class="section-top"><div><p class="eyebrow">WHAT WE DO</p><h2 class="section-heading">Our <em>services</em></h2></div><p class="section-side-copy">Thoughtful imagery, crafted around<br>your most meaningful moments.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" *ngFor="let service of services">
+          <article class="service-card h-100">
+            <div class="service-icon"><i class="bi" [ngClass]="service.icon"></i></div>
+            <h3>{{ service.title }}</h3><p>{{ service.description }}</p>
+            <div class="service-bottom"><span>{{ service.price }}</span><a href="#contact" aria-label="Enquire about service"><i class="bi bi-arrow-up-right"></i></a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section section-pad">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6"><div class="about-photo"><img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1100&q=85" alt="Photographer holding a camera"><span class="photo-caption">THE PEOPLE BEHIND THE LENS</span></div></div>
+        <div class="col-lg-6 about-copy">
+          <p class="eyebrow">A LITTLE ABOUT US</p><h2 class="section-heading">A creative eye.<br><em>A human heart.</em></h2>
+          <p>At Luxe Frame Studio, we believe every story deserves to be told beautifully. We are a team of passionate photographers who find inspiration in real connections, natural light and honest emotions.</p>
+          <p>Our goal is to make you feel comfortable, have fun, and walk away with photographs that feel like you.</p>
+          <div class="about-stats"><div><strong>150+</strong><span>Stories captured</span></div><div><strong>5+</strong><span>Years of creating</span></div><div><strong>100%</strong><span>Heart in every frame</span></div></div>
+          <a href="#contact" class="text-link">LET'S CREATE SOMETHING <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery-section section-pad">
+    <div class="container">
+      <div class="section-top"><div><p class="eyebrow">SELECTED STORIES</p><h2 class="section-heading">The <em>portfolio</em></h2></div><p class="section-side-copy">A glimpse into the moments<br>we have had the joy to capture.</p></div>
+      <div class="filter-row"><button *ngFor="let category of categories" class="filter-btn" [class.active]="activeCategory===category" (click)="activeCategory=category">{{ category }}</button></div>
+      <div class="row g-3 gallery-grid">
+        <div class="col-sm-6 col-lg-4" *ngFor="let item of filteredGallery">
+          <article class="gallery-item"><img [src]="item.image" [alt]="item.title" loading="lazy"><div class="gallery-overlay"><span>{{ item.category }}</span><h3>{{ item.title }}</h3></div></article>
+        </div>
+      </div>
+      <p class="gallery-footnote">Every image has a story. Yours could be next.</p>
+    </div>
+  </section>
+
+  <section class="quote-section"><div class="container text-center"><p class="eyebrow justify-content-center">THE LUXE FRAME PROMISE</p><h2>“The best photographs<br>feel like <em>being there again.</em>”</h2><span>— THE LUXE FRAME TEAM</span></div></section>
+
+  <section id="contact" class="contact-section section-pad">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5 contact-intro"><p class="eyebrow">LET'S TALK</p><h2 class="section-heading">Your story<br>starts <em>here.</em></h2><p>Tell us a little about what you are planning. We would love to hear from you and help make it memorable.</p>
+          <div class="contact-detail"><i class="bi bi-envelope"></i><div><small>EMAIL US</small><a href="mailto:hello@luxeframe.example">hello@luxeframe.example</a></div></div>
+          <div class="contact-detail"><i class="bi bi-telephone"></i><div><small>CALL US</small><a href="tel:+919876543210">+91 98765 43210</a></div></div>
+          <div class="contact-detail"><i class="bi bi-geo-alt"></i><div><small>FIND US</small><span>Indore, Madhya Pradesh, India</span></div></div>
+        </div>
+        <div class="col-lg-7"><form class="contact-form" #contactForm="ngForm" (ngSubmit)="submitContact()">
+          <div class="row g-3">
+            <div class="col-md-6"><label for="name">Your name *</label><input id="name" class="form-control" name="name" [(ngModel)]="form.name" required placeholder="Enter your name"></div>
+            <div class="col-md-6"><label for="email">Email address *</label><input id="email" class="form-control" type="email" name="email" [(ngModel)]="form.email" required email placeholder="you@example.com"></div>
+            <div class="col-md-6"><label for="phone">Phone number</label><input id="phone" class="form-control" name="phone" [(ngModel)]="form.phone" placeholder="+91"></div>
+            <div class="col-md-6"><label for="service">I'm interested in</label><select id="service" class="form-select" name="service" [(ngModel)]="form.service"><option>Wedding Photography</option><option>Pre-Wedding</option><option>Portrait Sessions</option><option>Events & Celebrations</option></select></div>
+            <div class="col-12"><label for="date">Event date</label><input id="date" class="form-control" type="date" name="date" [(ngModel)]="form.date"></div>
+            <div class="col-12"><label for="message">Tell us about your plans</label><textarea id="message" class="form-control" rows="4" name="message" [(ngModel)]="form.message" placeholder="A few details about your special day..."></textarea></div>
+            <div class="col-12 d-flex align-items-center flex-wrap gap-3"><button class="btn btn-dark rounded-pill px-4 py-3" type="submit" [disabled]="!contactForm.valid">Send enquiry <i class="bi bi-arrow-up-right ms-2"></i></button><span class="form-hint">We usually reply within 1–2 business days.</span></div>
+            <div class="col-12" *ngIf="submitted"><div class="alert alert-success mb-0">Thank you! Your enquiry has been saved. Our team will be in touch.</div></div>
+          </div>
+        </form></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="#home"><span class="brand-mark">LF</span><span>LUXE FRAME<small>STUDIO</small></span></a><p>Making memories tangible, one frame at a time.</p><div class="social-links"><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="https://pinterest.com" target="_blank" rel="noreferrer" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a><a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a></div></div><div class="footer-bottom"><span>© {{ 2026 }} Luxe Frame Studio. All rights reserved.</span><a routerLink="/admin/login">Admin login</a><span>DESIGNED WITH INTENTION</span></div></div></footer>
